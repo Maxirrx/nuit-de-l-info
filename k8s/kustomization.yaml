@@ -1,0 +1,7 @@
+resources:
+  - front.yaml
+  - cloudflared.yml
+images:
+  - name: ghcr.io/maxirrx/nuit-de-l-info-front
+    newTag: init
+
