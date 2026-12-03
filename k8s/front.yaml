@@ -24,7 +24,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata: { name: front }
 spec:
-  ingressClassName: nginx   # "traefik" si le cluster est en k3s
+  ingressClassName: traefik   # "traefik" si le cluster est en k3s
   rules:
     - http:
         paths:
