@@ -21,4 +21,4 @@ kind: Service
 metadata: { name: cf-origin }
 spec:
   type: ExternalName
-  externalName: ingress-nginx-controller.ingress-nginx.svc.cluster.local
+  externalName: traefik.kube-system.svc.cluster.local
