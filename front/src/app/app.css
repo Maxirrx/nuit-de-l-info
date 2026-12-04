@@ -1,1 +1,5 @@
-@import "tailwindcss";
+:host,
+main {
+  display: block;
+  height: 100%;
+}

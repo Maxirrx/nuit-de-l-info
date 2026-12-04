@@ -1,1 +1,68 @@
-<p>popup works!</p>
+<dialog
+  #dialog
+  class="story"
+  aria-labelledby="story-title"
+  aria-describedby="story-takeaway"
+  [attr.data-story-id]="story().id"
+  (cancel)="dismiss($event)"
+  (keydown)="trapFocus($event)"
+  (click)="backdrop($event)"
+>
+  <article class="story__body">
+    <button
+      class="story__close"
+      type="button"
+      aria-label="Fermer l’histoire"
+      (click)="dismiss()"
+      autofocus
+    >
+      ×
+    </button>
+    <header class="story__header">
+      <div class="story__art" aria-hidden="true">
+        @if (artwork()) {
+          <img [src]="artwork()" alt="" />
+        } @else {
+          <span>{{ symbol() }}</span>
+        }
+      </div>
+      <div>
+        <p class="story__kicker">{{ story().kicker }}</p>
+        <h2 id="story-title">{{ story().title }}</h2>
+      </div>
+    </header>
+    <div class="story__text">
+      @for (paragraph of story().paragraphs; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+    <aside class="story__takeaway" id="story-takeaway">
+      <span>À retenir</span>
+      <p>{{ story().takeaway }}</p>
+    </aside>
+    <footer class="story__footer">
+      <div>
+        <p class="story__source-title">Pour aller plus loin</p>
+        <ul aria-label="Sources officielles">
+          @for (source of story().sources; track source.url) {
+            <li>
+              <a [href]="source.url" target="_blank" rel="noopener noreferrer"
+                >{{ source.label }} <span aria-hidden="true">↗</span
+                ><span class="sr-only"> — nouvel onglet</span></a
+              >
+            </li>
+          }
+        </ul>
+      </div>
+      @if (journey(); as destination) {
+        <a class="story__action" [routerLink]="destination.route" (click)="dismiss()"
+          >{{ destination.label }} <span aria-hidden="true">↗</span></a
+        >
+      } @else {
+        <button class="story__action" type="button" (click)="dismiss()">
+          Revenir à l’exploration <span aria-hidden="true">↗</span>
+        </button>
+      }
+    </footer>
+  </article>
+</dialog>

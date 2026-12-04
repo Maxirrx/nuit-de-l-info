@@ -1,1 +1,24 @@
-<p>item works!</p>
+<button
+  type="button"
+  class="item"
+  [attr.data-item-id]="item().id"
+  [attr.aria-label]="'Découvrir : ' + item().label + (discovered() ? ' — déjà découvert' : '')"
+  [attr.title]="item().label"
+  (click)="activate($event)"
+>
+  @for (sprite of item().sprites; track $index) {
+    <img
+      class="item__sprite"
+      [src]="sprite.src"
+      alt=""
+      draggable="false"
+      [style.left.%]="(sprite.x / item().width) * 100"
+      [style.top.%]="(sprite.y / item().height) * 100"
+      [style.width.%]="(sprite.width / item().width) * 100"
+      [style.height.%]="(sprite.height / item().height) * 100"
+    />
+  }
+  <span class="item__outline" aria-hidden="true"></span>
+  <span class="item__spark" aria-hidden="true">{{ discovered() ? '✓' : '+' }}</span>
+  <span class="item__tooltip" aria-hidden="true">{{ item().label }}</span>
+</button>

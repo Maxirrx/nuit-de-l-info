@@ -7,6 +7,5 @@ import { Component } from '@angular/core';
   templateUrl: './button.html',
 })
 export class Button {
-
-  type = "replay"
+  type = 'replay';
 }

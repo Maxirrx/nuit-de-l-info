@@ -1,9 +1,13 @@
 import { Component } from '@angular/core';
+import { ExplorationScene } from '../../components/scene/scene';
+import { COMPUTER_SCENE } from '../../data/scene-data';
 
 @Component({
-  imports: [],
+  imports: [ExplorationScene],
   selector: 'app-computer',
-  styleUrl: './computer.css',
   templateUrl: './computer.html',
+  styleUrl: './computer.css',
 })
-export class Computer {}
+export class Computer {
+  readonly scene = COMPUTER_SCENE;
+}

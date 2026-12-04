@@ -1,0 +1,158 @@
+.story {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(720px, calc(100vw - 96px));
+  max-height: calc(100dvh - 96px);
+  padding: 0;
+  border: 1px solid #fff9;
+  border-radius: 20px;
+  background: #f7f5ef;
+  color: #253541;
+  box-shadow: 0 32px 120px #0007;
+  overscroll-behavior: contain;
+}
+.story::backdrop {
+  background: #07121cba;
+  backdrop-filter: blur(7px);
+}
+.story__body {
+  position: relative;
+  padding: 38px 40px 32px;
+}
+.story__close {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #243b4c1f;
+  border-radius: 50%;
+  background: #fff8;
+  color: #41525f;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.story__close:hover {
+  background: #e8e4d9;
+  color: #142633;
+}
+.story__header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0 24px 25px 0;
+}
+.story__art {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border: 1px solid #d5dfdc;
+  border-radius: 18px;
+  background: #e7eeea;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.story__art img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.story__art span {
+  font-size: 38px;
+  color: #456a64;
+}
+.story__kicker {
+  margin: 0 0 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  font-size: 10px;
+  font-weight: 700;
+  color: #697c79;
+}
+h2 {
+  margin: 0;
+  font:
+    500 29px/1.18 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  color: #1b303a;
+}
+.story__text p {
+  margin: 0 0 17px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #4a5861;
+}
+.story__takeaway {
+  margin: 26px 0;
+  padding: 17px 20px;
+  border-left: 3px solid #b98f57;
+  border-radius: 0 9px 9px 0;
+  background: #ebe6da;
+}
+.story__takeaway > span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: #896a3b;
+}
+.story__takeaway p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #364745;
+}
+.story__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 22px;
+  border-top: 1px solid #d9ded6;
+  padding-top: 22px;
+}
+.story__source-title {
+  margin: 0 0 8px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #7a8786;
+}
+.story__footer ul {
+  display: grid;
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.story__footer li a {
+  font-size: 11px;
+  color: #486860;
+  text-underline-offset: 3px;
+}
+.story__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 42px;
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 8px;
+  background: #253f48;
+  color: #f7f5ef;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.story__action:hover {
+  background: #385962;
+}

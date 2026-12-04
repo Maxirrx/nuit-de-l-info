@@ -1,1 +1,105 @@
-@import "tailwindcss";
+:host {
+  position: absolute;
+  display: block;
+  z-index: 2;
+}
+:host:hover,
+:host:focus-within {
+  z-index: 5;
+}
+.item {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: white;
+  cursor: pointer;
+  outline: none;
+}
+.item__sprite {
+  position: absolute;
+  max-width: none;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transition: filter 0.2s;
+}
+.item__outline {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  pointer-events: none;
+}
+.item__spark {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  background: #10232fc9;
+  box-shadow: 0 0 15px #8fd9e23d;
+  color: #ddfcff;
+  font: 500 12px/1 Arial;
+  pointer-events: none;
+  opacity: 0.65;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.item__tooltip {
+  position: absolute;
+  bottom: calc(100% + 13px);
+  left: 50%;
+  width: max-content;
+  max-width: 230px;
+  transform: translate(-50%, 5px);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #10202feb;
+  box-shadow: 0 6px 25px #0003;
+  font: 500 12px/1.5 system-ui;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.item:hover .item__outline,
+.item:focus-visible .item__outline,
+:host(.has-hints) .item__outline {
+  border-color: #bce6ecc9;
+  box-shadow: 0 0 25px #8edbe22e;
+}
+.item:hover .item__sprite,
+.item:focus-visible .item__sprite,
+:host(.has-hints) .item__sprite {
+  filter: drop-shadow(0 0 6px #b5eef6c9);
+}
+.item:hover .item__tooltip,
+.item:focus-visible .item__tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.item:hover .item__spark,
+.item:focus-visible .item__spark,
+:host(.has-hints) .item__spark {
+  opacity: 1;
+  transform: scale(1.12);
+}
+:host(.is-discovered) .item__spark {
+  background: #a9d8bd;
+  color: #142e23;
+  border-color: #def4e7;
+}

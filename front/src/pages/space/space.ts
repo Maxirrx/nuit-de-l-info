@@ -1,9 +1,13 @@
 import { Component } from '@angular/core';
+import { ExplorationScene } from '../../components/scene/scene';
+import { SPACE_SCENE } from '../../data/scene-data';
 
 @Component({
-  imports: [],
+  imports: [ExplorationScene],
   selector: 'app-space',
-  styleUrl: './space.css',
   templateUrl: './space.html',
+  styleUrl: './space.css',
 })
-export class Space {}
+export class Space {
+  readonly scene = SPACE_SCENE;
+}

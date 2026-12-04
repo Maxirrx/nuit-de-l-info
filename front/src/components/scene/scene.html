@@ -1,0 +1,130 @@
+<section
+  class="scene"
+  [attr.data-scene]="scene().id"
+  [attr.aria-label]="scene().name + ' interactive'"
+>
+  <div class="scene__canvas" [style.--scene-ratio]="scene().width / scene().height">
+    <img
+      class="scene__background"
+      [src]="scene().background"
+      [alt]="scene().name + ' en pixel art'"
+      [attr.width]="scene().width"
+      [attr.height]="scene().height"
+      draggable="false"
+      fetchpriority="high"
+    />
+    @for (item of scene().items; track item.id) {
+      <app-item
+        [item]="item"
+        [sceneWidth]="scene().width"
+        [sceneHeight]="scene().height"
+        [hints]="hints()"
+        [discovered]="state.visited().includes(item.id)"
+        (activated)="openStory(item.id, $event)"
+      />
+    }
+  </div>
+  <div class="scene__vignette" aria-hidden="true"></div>
+  <header class="scene__heading">
+    <p class="scene__eyebrow"><span></span> NUIT DE L’INFO</p>
+    <h1>{{ scene().title }}</h1>
+    <p class="scene__subtitle">{{ scene().subtitle }}</p>
+  </header>
+  <div class="scene__tools" id="scene-tools">
+    <div class="scene__progress" role="status" aria-live="polite">
+      <span class="scene__progress-dot" [class.complete]="state.completed()"></span>
+      <span
+        >{{ state.visited().length }}
+        <span class="scene__muted">/ {{ stories.length }} découvertes</span></span
+      >
+    </div>
+    <button
+      class="scene__tool"
+      type="button"
+      [attr.aria-pressed]="hints()"
+      (click)="hints.set(!hints())"
+    >
+      <span aria-hidden="true">✦</span> Indices
+    </button>
+    <button
+      class="scene__tool"
+      type="button"
+      [attr.aria-expanded]="journalOpen()"
+      aria-controls="journal"
+      (click)="journalOpen.set(!journalOpen())"
+    >
+      <span aria-hidden="true">▤</span> Carnet
+    </button>
+  </div>
+  @if (journalOpen()) {
+    <aside class="journal" id="journal" aria-label="Carnet des découvertes">
+      <div class="journal__heading">
+        <div>
+          <p>VOTRE COLLECTION</p>
+          <h2>Les histoires du libre</h2>
+        </div>
+        <button type="button" aria-label="Fermer le carnet" (click)="journalOpen.set(false)">
+          ×
+        </button>
+      </div>
+      <div class="journal__list">
+        @for (entry of stories; track entry.id; let index = $index) {
+          <button
+            type="button"
+            class="journal__entry"
+            [class.discovered]="state.visited().includes(entry.id)"
+            (click)="openStory(entry.id, $event.currentTarget)"
+          >
+            <span class="journal__number">{{
+              state.visited().includes(entry.id) ? '✓' : (index + 1).toString().padStart(2, '0')
+            }}</span><span>{{ entry.kicker }}</span
+            ><span aria-hidden="true">↗</span>
+          </button>
+        }
+      </div>
+      <p class="journal__note">
+        {{
+          state.completed()
+            ? 'Toutes les histoires sont découvertes. Le voyage ne fait que commencer.'
+            : 'Chaque objet découvert ouvre une nouvelle perspective.'
+        }}
+      </p>
+      <button
+        class="journal__reset"
+        type="button"
+        [disabled]="state.visited().length === 0"
+        (click)="state.reset()"
+      >
+        Recommencer les découvertes
+      </button>
+    </aside>
+  }
+  <div class="scene__hint">
+    <span aria-hidden="true">↖</span
+    ><span>{{
+      state.completed()
+        ? 'Tout découvert. À vous d’écrire la suite.'
+        : 'Survolez un objet. Cliquez pour découvrir son histoire.'
+    }}</span>
+  </div>
+  <nav class="scene__places" aria-label="Changer de pièce">
+    @for (place of places; track place.id; let index = $index) {
+      <a
+        [routerLink]="place.id === 'chamber' ? '/' : '/' + place.id"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ><span class="scene__place-number">0{{ index + 1 }}</span
+        >{{ place.name }}</a
+      >
+    }
+  </nav>
+  @if (activeStory(); as story) {
+    <app-popup
+      [story]="story"
+      [artwork]="activeItem()?.sprites?.[0]?.src"
+      [symbol]="activeItem()?.symbol ?? '✦'"
+      [journey]="journey()"
+      (closed)="closeStory()"
+    />
+  }
+</section>

@@ -1,59 +1,50 @@
-# Front
+# La chambre des idées — Nuit de l’Info
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Exploration en pixel art pensée pour **ordinateur** : la chambre occupe toute la fenêtre et ses objets ouvrent des histoires sur le logiciel libre. Les images et les routes du projet d’origine sont conservées.
 
-## Development server
+## Démarrer
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Utiliser Node.js 24.15 ou supérieur dans la branche 24, comme le Dockerfile existant. Réalisation vérifiée avec Node.js 24.23.0.
 
 ```bash
-ng generate component component-name
+cd front
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Application locale : `http://localhost:4200`.
 
 ```bash
-ng generate --help
+npm test -- --watch=false
+npm run build
 ```
 
-## Building
+Le résultat de production est dans `dist/front/browser`. Le Dockerfile existant le sert avec Nginx et conserve le repli vers `index.html` pour les routes Angular.
 
-To build the project run:
+## Explorer
 
-```bash
-ng build
-```
+- **La chambre** (`/`) : Go, Rust, le cœur du libre, Java, l’ordinateur, le téléphone vidéo, le train et la lune.
+- **L’observatoire** (`/space`) et **le bureau** (`/computer`) prolongent l’exploration avec les deux autres décors existants.
+- Un clic sur un objet ouvre une fiche : histoire, idée à retenir et sources officielles.
+- **Indices** révèle les zones interactives. Le **Carnet** donne accès aux huit histoires, même si un bord du décor est recadré sur un écran très large.
+- Les fiches se ferment par la croix, le bouton de retour, Échap ou le fond extérieur. Tab reste dans la fiche et le focus revient à l’objet après fermeture.
+- La progression est sauvegardée uniquement dans le `localStorage` de ce navigateur. **Recommencer les découvertes** l’efface. Si le stockage est indisponible, l’exploration continue en mémoire.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Organisation
 
-## Running unit tests
+- `src/data/scene-data.ts` : décors, dimensions natives et positions des objets/sprites.
+- `src/data/room-content.ts` : huit histoires françaises et leurs sources.
+- `src/components/scene` : canevas plein écran, carnet, indices et navigation.
+- `src/components/item` : objet cliquable accessible et sprites en pixel art.
+- `src/components/popup` : dialogue natif, navigation clavier et contenu narratif.
+- `src/state/exploration-state.ts` : progression locale, validation et réinitialisation.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Le fond et les zones cliquables partagent le même canevas, dimensionné comme un `cover`. Ils restent alignés quand la fenêtre change de taille ; l’image n’est pas étirée. Les trois pages réutilisent les mêmes composants.
 
-```bash
-ng test
-```
+Les liens de sources s’ouvrent uniquement à la demande : aucune vidéo, police distante, mesure d’audience ou API externe n’est chargée pour afficher les histoires. Les visuels du dépôt ont été conservés. Le cœur à circuits n’est pas présenté comme le logo d’une organisation précise ; le bureau illustré n’est pas présenté comme une capture de Linux.
 
-## Running end-to-end tests
+## Périmètre et publication
 
-For end-to-end (e2e) testing, run:
+Le rendu **PC** est le périmètre demandé : aucune adaptation mobile n’est annoncée. L’application est statique ; le dossier `back` n’est pas utilisé et aucun backend n’est simulé.
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+La chaîne GitHub Actions existante construit l’image frontend, la publie dans GHCR et actualise la référence d’image utilisée par Argo CD. Les manifestes Kubernetes et le tunnel ne sont pas modifiés par cette réalisation.

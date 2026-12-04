@@ -4,16 +4,8 @@ import { Space } from '../pages/space/space';
 import { Computer } from '../pages/computer/computer';
 
 export const routes: Routes = [
-	{
-		path: '',
-		component: Chamber
-	},
-	{
-		path: 'space',
-		component: Space
-	},
-	{
-		path: 'computer',
-		component: Computer
-	}
+  { path: '', component: Chamber, title: 'La chambre des idées · Nuit de l’Info' },
+  { path: 'space', component: Space, title: 'L’observatoire · Nuit de l’Info' },
+  { path: 'computer', component: Computer, title: 'Le bureau · Nuit de l’Info' },
+  { path: '**', redirectTo: '' },
 ];

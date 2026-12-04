@@ -1,38 +1,4 @@
- 
-
-
- :host {
-	position: relative;
-	isolation: isolate;
-	min-height: 100vh;
-	--page-background: url('../../../public/asset/chamber-background.png');
- }
-
-
-:host::before,
-:host::after {
-	content: "";
-	position: fixed;
-	top: 0;
-	bottom: 0;
-	background-image: var(--page-background);
-	background-position: center;
-	background-repeat: no-repeat;
-	pointer-events: none;
-}
-
-:host::before {
-	z-index: -2;
-	left: 0;
-	right: 0;
-	background-size: cover;
-	filter: blur(12px);
-	transform: scale(1.05);
-}
-
-:host::after {
-	z-index: -1;
-	left: 0;
-	right: 0;
-	background-size: contain;
+:host {
+  display: block;
+  height: 100%;
 }
