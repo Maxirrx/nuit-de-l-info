@@ -3,5 +3,5 @@ resources:
   - cloudflared.yaml
 images:
   - name: ghcr.io/maxirrx/nuit-de-l-info-front
-    newTag: 6755913b38d9bbb798118f2ca841f411133857e5
+    newTag: 6e8da99d3df67083fd78a21a48313edbae275820
 
