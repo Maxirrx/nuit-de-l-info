@@ -9,5 +9,28 @@
 </head>
 <body>
   <app-root></app-root>
+  <main>
+    <script>
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+
+	  function updateOffline() {
+		console.log('updateOffline called');
+		if (!navigator.onLine) {
+			mainStyle.href = './css/offline.css';
+		} else {
+			mainStyle.href = './styles.css';
+		}
+	  }
+
+	  addEventListener('online', updateOffline);
+      addEventListener('offline', updateOffline);
+      updateOffline();
+
+
+
+
+	  console.log('Service Worker registered');
+    </script>
+  </main>
 </body>
 </html>

@@ -1,0 +1,10 @@
+/* Shake the whole page while the browser is offline (class toggled in index.html) */
+@keyframes shake {
+  0%, 100% { transform: translate(0); }
+  25% { transform: translate(-1px, 1px); }
+  75% { transform: translate(1px, -1px); }
+}
+
+main.offline {
+  animation: shake 1.3s infinite;
+}
