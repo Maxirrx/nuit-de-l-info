@@ -22,8 +22,8 @@
 		}
 	  }
 
-	  addEventListener('online', updateOffline);
-      addEventListener('offline', updateOffline);
+	  window.addEventListener('online', updateOffline);
+      window.addEventListener('offline', updateOffline);
       updateOffline();
 
 
