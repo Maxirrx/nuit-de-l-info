@@ -1,14 +1,19 @@
  
+@import "tailwindcss";
 
-
- :host {
-	position: relative;
+/* 
+ .image {
+	background-position: center;
+	background-repeat: no-repeat;
 	isolation: isolate;
+	display: block;
 	min-height: 100vh;
-	--page-background: url('../../../public/asset/chamber-background.png');
+	position: relative;
+	background-image: url('../../../public/asset/chamber-background.png');
  }
+  */
 
-
+/* 
 :host::before,
 :host::after {
 	content: "";
@@ -35,4 +40,4 @@
 	left: 0;
 	right: 0;
 	background-size: contain;
-}
+} */
