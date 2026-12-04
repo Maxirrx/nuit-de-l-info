@@ -1,0 +1,22 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+model Pages {
+  id    Int                                   @id(map: "pages_pkey") @default(autoincrement())
+  name  String(storage: varchar, length: 255)
+  items Items[]
+
+  @@map("pages")
+}
+
+model Items {
+  id          Int                                   @id(map: "items_pkey") @default(autoincrement())
+  name        String(storage: varchar, length: 255)
+  description String?
+  positionX   Int                                   @map("position_x")
+  positionY   Int                                   @map("position_y")
+  pageId      Int?                                  @map("page_id")
+  page        Pages?                                @relation(fields: [pageId], references: [id], map: "fk_page", index: false)
+
+  @@map("items")
+}

@@ -1,21 +1,13 @@
 import express from 'express';
-import { testConnection } from './db/itemDAO.js';
+import { getItems } from './db/itemDAO.ts'
 
 const app = express();
 const port = 3000;
 
-app.get('/items/:pageNumber', (req, res) => {
+app.get('/items/:pageNumber', async (req, res) => {
   const { pageNumber } = req.params;
-  res.send(`Hello World! Page: ${pageNumber}`);
-});
-
-try{
-    await testConnection();
-}catch(err){
-    console.error('Error connecting to the database:', err);
-    throw err;
-}
-
+  res.send(await getItems(pageNumber));
+}); 
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
