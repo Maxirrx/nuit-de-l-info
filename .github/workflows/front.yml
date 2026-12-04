@@ -7,6 +7,9 @@ on:
 permissions:
   contents: write
   packages: write
+concurrency:
+  group: front-deploy
+  cancel-in-progress: true
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
